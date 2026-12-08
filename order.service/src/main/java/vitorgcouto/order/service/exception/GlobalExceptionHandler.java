@@ -16,4 +16,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> tratarClienteNaoEncontrado(ClienteNaoEncontradoException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
+    @ExceptionHandler(ClienteIndisponivelException.class)
+    public ResponseEntity<String> tratarServicoClienteIndisponivel(ClienteIndisponivelException ex) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ex.getMessage());
+    }
+    @ExceptionHandler(ProdutoIndisponivelException.class)
+    public ResponseEntity<String> tratarServicoProdutoIndisponivel(ProdutoIndisponivelException ex) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ex.getMessage());
+    }
 }
