@@ -7,6 +7,7 @@ import vitorgcouto.order.service.dto.ClienteResponse;
 import vitorgcouto.order.service.dto.Pedido;
 import vitorgcouto.order.service.dto.PedidoRequest;
 import vitorgcouto.order.service.dto.ProdutoResponse;
+import vitorgcouto.order.service.producer.PedidoProducer;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -17,10 +18,12 @@ public class PedidoService {
 
     private final ClienteClient clienteClient;
     private final ProdutoClient produtoClient;
+    private final PedidoProducer pedidoProducer;
 
-    public PedidoService(ClienteClient clienteClient, ProdutoClient produtoClient) {
+    public PedidoService(ClienteClient clienteClient, ProdutoClient produtoClient,  PedidoProducer pedidoProducer) {
         this.clienteClient = clienteClient;
         this.produtoClient = produtoClient;
+        this.pedidoProducer = pedidoProducer;
     }
 
     public Pedido criarPedido(PedidoRequest request){
@@ -29,7 +32,7 @@ public class PedidoService {
 
         BigDecimal valorTotal = produto.preco().multiply(BigDecimal.valueOf(request.quantidade()));
 
-        return new Pedido(
+        Pedido pedido = new Pedido(
                 UUID.randomUUID(),
                 cliente.id(),
                 cliente.nome(),
@@ -40,7 +43,8 @@ public class PedidoService {
                 valorTotal,
                 "CRIADO",
                 LocalDateTime.now()
-
         );
+        pedidoProducer.publicar(pedido);
+        return pedido;
     }
 }
