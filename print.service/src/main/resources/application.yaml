@@ -13,5 +13,14 @@ spring:
         spring.json.use.type.headers: false
         spring.json.value.default.type: vitorgcouto.print.service.model.Pedido
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
 server:
   port: 8085

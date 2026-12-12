@@ -14,6 +14,14 @@ spring:
         spring.json.value.default.type: vitorgcouto.processing.service.model.Pedido
   mongodb:
     uri: mongodb://localhost:27018/processingdb
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
 
 
 server:
