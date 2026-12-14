@@ -7,6 +7,8 @@ import vitorgcouto.order.service.dto.ClienteResponse;
 import vitorgcouto.order.service.dto.Pedido;
 import vitorgcouto.order.service.dto.PedidoRequest;
 import vitorgcouto.order.service.dto.ProdutoResponse;
+import vitorgcouto.order.service.exception.PedidoInvalidoException;
+import vitorgcouto.order.service.exception.ProdutoIndisponivelException;
 import vitorgcouto.order.service.producer.PedidoProducer;
 
 import java.math.BigDecimal;
@@ -27,6 +29,10 @@ public class PedidoService {
     }
 
     public Pedido criarPedido(PedidoRequest request){
+        if (request.quantidade() == null || request.quantidade() <= 0) {
+            throw new PedidoInvalidoException("A quantidade deve ser maior que zero.");
+        }
+
         ClienteResponse cliente = clienteClient.buscarPorId(request.clienteId());
         ProdutoResponse produto = produtoClient.buscarPorId(request.produtoId());
 
